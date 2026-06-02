@@ -102,6 +102,119 @@
     </div>
   </section>
 
+  <!-- ========== SECTION 01 — PROBLEMA ========== -->
+  <section class="section" id="problema" aria-labelledby="problema-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">S.01</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">PROBLEMA</span>
+    </div>
+    <div class="section-inner section-inner--split">
+      <div class="section-text">
+        <h2 class="section-title" id="problema-title">A órbita baixa está virando um campo minado.</h2>
+        <p class="section-lead">Mais de 30 mil objetos em órbita viajam a 28 mil km/h. Cada fragmento é um risco real.</p>
+        <p class="section-body">Sem soberania de dados, Brasil e Sul Global dependem de plataformas estrangeiras, pagas e em inglês.</p>
+      </div>
+
+      <!-- SLIDESHOW (Web Development requirement: 3 images) -->
+      <div class="slideshow" id="slideshow" aria-roledescription="carrossel" aria-label="Três faces do problema dos detritos espaciais">
+        <div class="slides">
+          <article class="slide is-active" data-slide="0">
+            <img src="images/slide-1.jpg" alt="Visualização da órbita baixa terrestre com mais de trinta mil detritos espaciais rastreados em trajetórias elípticas" loading="lazy">
+            <div class="slide-caption">
+              <span class="slide-tag">01 / DETRITOS</span>
+              <h3>O acúmulo silencioso</h3>
+              <p>Cada ponto colorido representa um detrito real, viajando 22 vezes mais rápido que uma bala.</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="1">
+            <img src="images/slide-2.jpg" alt="Simulação de reentrada atmosférica de um corpo de foguete chinês CZ-5B com rastro de fogo cruzando a atmosfera" loading="lazy">
+            <div class="slide-caption">
+              <span class="slide-tag">02 / REENTRADA</span>
+              <h3>O risco que cai do céu</h3>
+              <p>Corpos de foguete como o CZ-5B já caíram perto de áreas habitadas em 2020, 2021 e 2022.</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="2">
+            <img src="images/slide-3.jpg" alt="Placa de circuito Arduino com LED vermelho aceso, display LCD exibindo alerta de reentrada e módulo de comunicação WiFi ESP8266" loading="lazy">
+            <div class="slide-caption">
+              <span class="slide-tag">03 / RESPOSTA</span>
+              <h3>O alerta que chega ao chão</h3>
+              <p>Estação de baixo custo na Defesa Civil acende, apita e mostra o objeto detectado em tempo real.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="slide-controls">
+          <button class="slide-arrow slide-arrow--prev" aria-label="Slide anterior" type="button">‹</button>
+          <div class="slide-dots" role="group" aria-label="Navegação dos slides">
+            <button class="slide-dot is-active" data-go="0" aria-label="Ir para slide 1" type="button"></button>
+            <button class="slide-dot" data-go="1" aria-label="Ir para slide 2" type="button"></button>
+            <button class="slide-dot" data-go="2" aria-label="Ir para slide 3" type="button"></button>
+          </div>
+          <button class="slide-arrow slide-arrow--next" aria-label="Próximo slide" type="button">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 02 — TECNOLOGIA ========== -->
+  <section class="section section--alt" id="tecnologia" aria-labelledby="tecnologia-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">S.02</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">TECNOLOGIA</span>
+    </div>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" id="tecnologia-title">Três camadas, um único sistema integrado.</h2>
+        <p class="section-lead">Dados orbitais públicos, motor computacional em Python e hardware acessível em Arduino.</p>
+      </header>
+
+      <div class="tech-grid">
+        <article class="tech-card">
+          <div class="tech-card__head">
+            <span class="tech-num">01</span>
+            <span class="tech-tag">FRONT-END</span>
+          </div>
+          <h3 class="tech-card__title">Plataforma Web</h3>
+          <p class="tech-card__text">HTML5, CSS3 e JavaScript puro. Visualização do globo, catálogo de detritos e conteúdo educativo.</p>
+          <ul class="tech-list">
+            <li>Flexbox</li><li>Variáveis CSS</li><li>Google Fonts</li>
+          </ul>
+        </article>
+
+        <article class="tech-card tech-card--featured">
+          <div class="tech-card__head">
+            <span class="tech-num">02</span>
+            <span class="tech-tag">CORE</span>
+          </div>
+          <h3 class="tech-card__title">Motor em Python</h3>
+          <p class="tech-card__text">Ingestão de dados da NASA, CelesTrak, ESA e Space-Track. Propagação orbital e alertas.</p>
+          <ul class="tech-list">
+            <li>Python 3</li><li>Modelagem matemática</li><li>API REST</li>
+          </ul>
+        </article>
+
+        <article class="tech-card">
+          <div class="tech-card__head">
+            <span class="tech-num">03</span>
+            <span class="tech-tag">EDGE</span>
+          </div>
+          <h3 class="tech-card__title">Estação Arduino</h3>
+          <p class="tech-card__text">LEDs, buzzer, display LCD e WiFi. Dispositivo físico autônomo para Defesa Civil municipal.</p>
+          <ul class="tech-list">
+            <li>ATmega328P</li><li>ESP8266</li><li>Wokwi</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   
+
+
 </body>
 </html>

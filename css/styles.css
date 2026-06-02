@@ -529,3 +529,184 @@ body {
   text-align: right;
   pointer-events: none;
 }
+
+/* ============================================================
+   SECTIONS (generic)
+   ============================================================ */
+
+.section {
+  padding: var(--space-2xl) var(--space-md);
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  transition: border-color var(--transition-slow);
+}
+
+.section--alt {
+  background: var(--bg-alt);
+  transition: background var(--transition-slow);
+}
+
+.section-marker {
+  max-width: var(--container);
+  margin: 0 auto var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.marker-num {
+  font-weight: 700;
+}
+
+.marker-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+  max-width: 100px;
+}
+
+.marker-label {
+  color: var(--text-muted);
+}
+
+.section-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.section-inner--narrow {
+  max-width: 720px;
+}
+
+.section-inner--split {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.section-head {
+  margin-bottom: var(--space-xl);
+  max-width: 880px;
+}
+
+.section-head--center {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-sm);
+}
+
+.section-lead {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  color: var(--text-muted);
+  max-width: 640px;
+}
+
+.section-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.section-body {
+  color: var(--text-muted);
+  max-width: 480px;
+}
+
+/* ============================================================
+   TECH CARDS (section 02)
+   ============================================================ */
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.tech-card {
+  padding: var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.tech-card:hover {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+
+.tech-card--featured {
+  border-color: var(--border-strong);
+  background: linear-gradient(135deg, var(--surface-strong), var(--surface));
+}
+
+.tech-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tech-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+}
+
+.tech-card__title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
+}
+
+.tech-card__text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border);
+}
+
+.tech-list li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.tech-card:hover .tech-list li {
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
