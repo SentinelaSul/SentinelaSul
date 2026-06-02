@@ -453,6 +453,94 @@
     </div>
   </section>
 
+  <!-- ========== CONTATO / NEWSLETTER (Web Development: form validation) ========== -->
+  <section class="section contact-section" id="contato" aria-labelledby="contato-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">+</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">FIQUE POR DENTRO</span>
+    </div>
+    <div class="section-inner section-inner--narrow">
+      <header class="section-head section-head--center">
+        <h2 class="section-title" id="contato-title">Acompanhe o projeto.</h2>
+        <p class="section-lead">Receba atualizações sobre detritos espaciais e o desenvolvimento do SentinelaSul.</p>
+      </header>
+
+      <form class="contact-form" id="contactForm" novalidate aria-describedby="formStatus">
+        <div class="field">
+          <label class="field-label" for="contactName">
+            <span>Nome<span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <div class="field-control">
+            <input type="text" id="contactName" name="name" placeholder="Como podemos te chamar?"
+                   autocomplete="name" required minlength="2" maxlength="80"
+                   aria-required="true" aria-describedby="errContactName">
+            <span class="field-valid-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+            </span>
+          </div>
+          <span class="field-error" id="errContactName" data-for="contactName" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="contactEmail">
+            <span>E-mail<span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <div class="field-control">
+            <input type="email" id="contactEmail" name="email" placeholder="seu@email.com"
+                   autocomplete="email" required inputmode="email" maxlength="120"
+                   aria-required="true" aria-describedby="errContactEmail">
+            <span class="field-valid-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+            </span>
+          </div>
+          <span class="field-error" id="errContactEmail" data-for="contactEmail" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="contactRole">
+            <span>Quem é você?<span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <div class="field-control">
+            <select id="contactRole" name="role" required aria-required="true" aria-describedby="errContactRole" class="is-placeholder">
+              <option value="" disabled selected>Selecione um perfil</option>
+              <option value="pesquisador">Pesquisador(a) / Acadêmico(a)</option>
+              <option value="defesa">Agente de Defesa Civil</option>
+              <option value="cidadao">Cidadão(ã) / Estudante</option>
+              <option value="outro">Outro</option>
+            </select>
+            <span class="field-valid-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5l3.5 3.5 7.5-7.5"/></svg>
+            </span>
+          </div>
+          <span class="field-error" id="errContactRole" data-for="contactRole" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="contactMsg">
+            <span>Mensagem</span>
+            <span class="opt">opcional</span>
+          </label>
+          <div class="field-control">
+            <textarea id="contactMsg" name="message" rows="3" maxlength="500"
+                      aria-describedby="contactMsgCount"
+                      placeholder="Tem alguma sugestão ou pergunta?"></textarea>
+          </div>
+          <span class="field-count" id="contactMsgCount" aria-live="polite">0 / 500</span>
+        </div>
+
+        <button type="submit" class="btn btn--primary contact-submit">
+          <span class="submit-label">Quero acompanhar</span>
+        </button>
+        <p class="contact-success" id="contactSuccess" role="status" aria-live="polite" hidden>
+          <span aria-hidden="true">✓</span>
+          <span>Inscrição confirmada. Bem-vindo(a) à missão.</span>
+        </p>
+        <span id="formStatus" class="visually-hidden" aria-live="polite"></span>
+      </form>
+    </div>
+  </section>
+
   <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <div class="footer-inner">
@@ -496,8 +584,7 @@
       <span>Turma 1ESPG</span>
     </div>
   </footer>
-
-
-
+  
+<script src="js/main.js" defer></script>
 </body>
 </html>
