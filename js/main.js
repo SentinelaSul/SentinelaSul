@@ -94,8 +94,74 @@
 
   updateActiveNav();
 
-    // ============================================================
-  // 4. SMOOTH SCROLL (com offset para header sticky)
+
+  // ============================================================
+  // 4. SLIDESHOW (Web Development: 3 images)
+  // ============================================================
+
+  const slideshow = document.getElementById('slideshow');
+  if (slideshow) {
+    const slides = slideshow.querySelectorAll('.slide');
+    const dots = slideshow.querySelectorAll('.slide-dot');
+    const prevBtn = slideshow.querySelector('.slide-arrow--prev');
+    const nextBtn = slideshow.querySelector('.slide-arrow--next');
+    let current = 0;
+    let autoplayTimer = null;
+    const AUTOPLAY_INTERVAL = 6000;
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(next, AUTOPLAY_INTERVAL);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    nextBtn?.addEventListener('click', () => { next(); startAutoplay(); });
+    prevBtn?.addEventListener('click', () => { prev(); startAutoplay(); });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goTo(parseInt(dot.dataset.go, 10));
+        startAutoplay();
+      });
+    });
+
+    // Pausa autoplay ao hover
+    slideshow.addEventListener('mouseenter', stopAutoplay);
+    slideshow.addEventListener('mouseleave', startAutoplay);
+
+    // Pausa se aba não estiver visível
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAutoplay();
+      else startAutoplay();
+    });
+
+    // Suporte a setas do teclado quando o slideshow está focado
+    slideshow.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { prev(); startAutoplay(); }
+      if (e.key === 'ArrowRight') { next(); startAutoplay(); }
+    });
+
+    startAutoplay();
+  }
+
+
+  // ============================================================
+  // 5. SMOOTH SCROLL (com offset para header sticky)
   // ============================================================
 
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
