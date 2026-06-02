@@ -409,6 +409,49 @@
     </div>
   </section>
 
+  <!-- ========== QUIZ (Web Development requirement: 10 questions + result) ========== -->
+  <section class="section quiz-section" id="quiz" aria-labelledby="quiz-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">+</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">TESTE SEU CONHECIMENTO</span>
+    </div>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" id="quiz-title">Quiz: você conhece o problema?</h2>
+        <p class="section-lead">Dez perguntas sorteadas de um banco maior. Refaça quantas vezes quiser.</p>
+      </header>
+
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-intro" id="quizIntro">
+          <p class="quiz-intro-text">Pronto para descobrir quanto você sabe sobre o espaço acima da nossa cabeça?</p>
+          <button class="btn btn--primary" id="quizStart" type="button">Começar o quiz</button>
+        </div>
+
+        <div class="quiz-game" id="quizGame" hidden>
+          <div class="quiz-progress">
+            <span class="quiz-counter"><span id="quizCurrent">1</span> <span class="quiz-counter-sep">/</span> 10</span>
+            <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBar"></div></div>
+          </div>
+          <h3 class="quiz-question" id="quizQuestion">Pergunta aparece aqui.</h3>
+          <div class="quiz-options" id="quizOptions" role="radiogroup" aria-label="Opções de resposta"></div>
+          <div class="quiz-feedback" id="quizFeedback" hidden></div>
+          <button class="btn btn--primary quiz-next" id="quizNext" type="button" hidden>Próxima pergunta</button>
+        </div>
+
+        <div class="quiz-result" id="quizResult" hidden>
+          <span class="result-tag">RESULTADO</span>
+          <div class="result-score">
+            <span class="result-score-num" id="resultNum">0</span>
+            <span class="result-score-total">/ 10</span>
+          </div>
+          <h3 class="result-title" id="resultTitle">Resultado aparece aqui.</h3>
+          <p class="result-text" id="resultText">Texto do resultado.</p>
+          <button class="btn btn--ghost" id="quizRestart" type="button">Refazer quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
