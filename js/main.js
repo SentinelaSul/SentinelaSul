@@ -675,4 +675,169 @@
       window.scrollTo({ top: targetPos, behavior: 'smooth' });
     });
   });
+
+  // ============================================================
+  // 6. CONTACT FORM (Web Development: validation)
+  // ============================================================
+
+  const form = document.getElementById('contactForm');
+  if (form) {
+    const nameField = document.getElementById('contactName');
+    const emailField = document.getElementById('contactEmail');
+    const roleField = document.getElementById('contactRole');
+    const msgField = document.getElementById('contactMsg');
+    const submitBtn = form.querySelector('.contact-submit');
+    const successMsg = document.getElementById('contactSuccess');
+    const liveStatus = document.getElementById('formStatus');
+
+    // RFC-5322 simplificado: aceita formatos comuns, rejeita espaços, exige TLD ≥ 2.
+    const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    // ===== Helpers de estado por campo =====
+
+    function setFieldState(input, state, message) {
+      const wrapper = input.closest('.field');
+      if (!wrapper) return;
+      const err = wrapper.querySelector('.field-error');
+
+      wrapper.classList.toggle('has-error', state === 'error');
+      wrapper.classList.toggle('is-valid', state === 'valid');
+      input.setAttribute('aria-invalid', state === 'error' ? 'true' : 'false');
+
+      if (err) err.textContent = state === 'error' ? message : '';
+    }
+
+    // ===== Validadores puros (retornam { ok, message }) =====
+
+    function validateName(value) {
+      const v = value.trim();
+      if (!v) return { ok: false, message: 'Informe seu nome.' };
+      if (v.length < 2) return { ok: false, message: 'Nome muito curto (mínimo 2 caracteres).' };
+      if (v.length > 80) return { ok: false, message: 'Nome muito longo (máximo 80 caracteres).' };
+      if (!/[a-zA-ZÀ-ÿ]/.test(v)) return { ok: false, message: 'Nome deve conter letras.' };
+      return { ok: true };
+    }
+
+    function validateEmail(value) {
+      const v = value.trim();
+      if (!v) return { ok: false, message: 'Informe seu e-mail.' };
+      if (v.length > 120) return { ok: false, message: 'E-mail muito longo.' };
+      if (!EMAIL_RE.test(v)) return { ok: false, message: 'Formato inválido (ex.: nome@dominio.com).' };
+      return { ok: true };
+    }
+
+    function validateRole(value) {
+      if (!value) return { ok: false, message: 'Selecione um perfil da lista.' };
+      return { ok: true };
+    }
+
+    function runValidator(input, validator) {
+      const result = validator(input.value);
+      setFieldState(input, result.ok ? 'valid' : 'error', result.message);
+      return result.ok;
+    }
+
+    // ===== "Touched" pattern — só valida no blur depois da primeira interação =====
+
+    const touched = new WeakSet();
+
+    function attachField(input, validator) {
+      if (!input) return;
+
+      input.addEventListener('blur', () => {
+        touched.add(input);
+        runValidator(input, validator);
+      });
+
+      // Depois de "tocado", re-valida a cada digitação para feedback ao vivo
+      input.addEventListener('input', () => {
+        if (touched.has(input)) runValidator(input, validator);
+      });
+    }
+
+    attachField(nameField, validateName);
+    attachField(emailField, validateEmail);
+
+    // Contador de caracteres da mensagem (espelha o maxlength do textarea)
+    const msgCount = document.getElementById('contactMsgCount');
+    if (msgField && msgCount) {
+      const max = msgField.getAttribute('maxlength') || 500;
+      const updateCount = () => {
+        msgCount.textContent = msgField.value.length + ' / ' + max;
+      };
+      msgField.addEventListener('input', updateCount);
+      updateCount();
+    }
+
+    // Select usa 'change' em vez de 'input'
+    if (roleField) {
+      roleField.addEventListener('change', () => {
+        touched.add(roleField);
+        // Tira o estado de placeholder simulado
+        roleField.classList.toggle('is-placeholder', !roleField.value);
+        runValidator(roleField, validateRole);
+      });
+      roleField.addEventListener('blur', () => {
+        if (touched.has(roleField)) runValidator(roleField, validateRole);
+      });
+    }
+
+    // ===== Submit =====
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Marca todos como touched pra que blur futuro também valide
+      [nameField, emailField, roleField].forEach(f => f && touched.add(f));
+
+      const checks = [
+        { input: nameField, ok: runValidator(nameField, validateName) },
+        { input: emailField, ok: runValidator(emailField, validateEmail) },
+        { input: roleField, ok: runValidator(roleField, validateRole) }
+      ];
+
+      const firstInvalid = checks.find(c => !c.ok);
+
+      if (firstInvalid) {
+        // Anuncia para leitores de tela
+        const failCount = checks.filter(c => !c.ok).length;
+        if (liveStatus) {
+          liveStatus.textContent = failCount === 1
+            ? 'Há 1 campo com erro. Corrija para continuar.'
+            : 'Há ' + failCount + ' campos com erro. Corrija para continuar.';
+        }
+        // Foca o primeiro inválido — UX padrão de formulário profissional
+        firstInvalid.input.focus({ preventScroll: false });
+        return;
+      }
+
+      // ===== Sucesso (simulação) — estado "Enviando..." breve =====
+
+      submitBtn.setAttribute('aria-busy', 'true');
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        submitBtn.removeAttribute('aria-busy');
+        submitBtn.disabled = false;
+
+        form.reset();
+        // Limpa estados visuais
+        form.querySelectorAll('.field').forEach(f => {
+          f.classList.remove('has-error', 'is-valid');
+        });
+        if (roleField) roleField.classList.add('is-placeholder');
+        [nameField, emailField, roleField].forEach(f => {
+          if (f) f.setAttribute('aria-invalid', 'false');
+        });
+
+        successMsg.hidden = false;
+        if (liveStatus) liveStatus.textContent = 'Inscrição confirmada com sucesso.';
+
+        setTimeout(() => {
+          successMsg.hidden = true;
+          if (liveStatus) liveStatus.textContent = '';
+        }, 6000);
+      }, 650);
+    });
+  }
 })();
