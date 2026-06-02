@@ -820,3 +820,95 @@ body {
   color: var(--text-muted);
   font-size: 0.95rem;
 }
+
+/* ============================================================
+   BENEFITS (section 05)
+   ============================================================ */
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.benefit {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border-left: 2px solid var(--border-strong);
+  padding-left: var(--space-md);
+  transition: all var(--transition-base);
+}
+
+.benefit:hover {
+  border-left-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.benefit-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.benefit h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.benefit p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   USECASES (section 06)
+   ============================================================ */
+
+.usecase-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.usecase {
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--space-lg);
+  align-items: baseline;
+  transition: all var(--transition-base);
+}
+
+.usecase:hover {
+  background: var(--surface);
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+.usecase:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.usecase-step {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.usecase-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  margin-bottom: 0.5rem;
+}
+
+.usecase p {
+  color: var(--text-muted);
+  max-width: 700px;
+}
