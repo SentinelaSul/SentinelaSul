@@ -603,6 +603,61 @@
     quizNext.textContent = (quizIndex === quizQuestions.length - 1) ? 'Ver resultado' : 'Próxima pergunta';
   }
 
+  function showResult() {
+    quizGame.hidden = true;
+    quizResult.hidden = false;
+    resultNum.textContent = String(quizScore);
+
+    let title, text;
+    if (quizScore >= 9) {
+      title = 'Astronauta!';
+      text = 'Você domina o tema. Seu conhecimento ajuda a ampliar consciência sobre sustentabilidade orbital.';
+    } else if (quizScore >= 7) {
+      title = 'Engenheiro de missão.';
+      text = 'Você sabe bastante. Compartilhe o quiz e ajude outras pessoas a entenderem o problema dos detritos.';
+    } else if (quizScore >= 4) {
+      title = 'No caminho certo.';
+      text = 'Você captou o essencial. Continue explorando — a sustentabilidade orbital afeta a vida de todos nós.';
+    } else {
+      title = 'Hora de decolar.';
+      text = 'Ótima oportunidade para aprender mais. Volte para as seções acima e descubra como o SentinelaSul atua.';
+    }
+    resultTitle.textContent = title;
+    resultText.textContent = text;
+  }
+
+  if (quizStart) {
+    quizStart.addEventListener('click', () => {
+      quizIntro.hidden = true;
+      quizGame.hidden = false;
+      quizIndex = 0;
+      quizScore = 0;
+      quizQuestions = buildQuizSession();
+      renderQuestion();
+    });
+  }
+
+  if (quizNext) {
+    quizNext.addEventListener('click', () => {
+      quizIndex++;
+      if (quizIndex >= quizQuestions.length) {
+        showResult();
+      } else {
+        renderQuestion();
+      }
+    });
+  }
+
+  if (quizRestart) {
+    quizRestart.addEventListener('click', () => {
+      quizResult.hidden = true;
+      quizGame.hidden = false;
+      quizIndex = 0;
+      quizScore = 0;
+      quizQuestions = buildQuizSession();
+      renderQuestion();
+    });
+  }
 
   // ============================================================
   // 6. SMOOTH SCROLL (com offset para header sticky)
