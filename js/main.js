@@ -507,7 +507,103 @@
     }
   ];
 
-  
+  // Fisher-Yates shuffle (não muta o original)
+  function shuffleArray(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  // Sorteia QUIZ_LENGTH perguntas e embaralha as alternativas de cada uma
+  function buildQuizSession() {
+    return shuffleArray(QUIZ_POOL).slice(0, QUIZ_LENGTH).map(item => {
+      const tagged = item.options.map((text, i) => ({ text, isCorrect: i === item.correct }));
+      const shuffled = shuffleArray(tagged);
+      return {
+        q: item.q,
+        options: shuffled.map(t => t.text),
+        correct: shuffled.findIndex(t => t.isCorrect),
+        explanation: item.explanation
+      };
+    });
+  }
+
+  let quizQuestions = [];
+
+  const quizIntro = document.getElementById('quizIntro');
+  const quizStart = document.getElementById('quizStart');
+  const quizGame = document.getElementById('quizGame');
+  const quizResult = document.getElementById('quizResult');
+  const quizCurrent = document.getElementById('quizCurrent');
+  const quizBar = document.getElementById('quizBar');
+  const quizQuestion = document.getElementById('quizQuestion');
+  const quizOptions = document.getElementById('quizOptions');
+  const quizFeedback = document.getElementById('quizFeedback');
+  const quizNext = document.getElementById('quizNext');
+  const resultNum = document.getElementById('resultNum');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultText = document.getElementById('resultText');
+  const quizRestart = document.getElementById('quizRestart');
+
+  let quizIndex = 0;
+  let quizScore = 0;
+
+  function letterFor(i) {
+    return String.fromCharCode(65 + i); // A, B, C, D
+  }
+
+  function renderQuestion() {
+    const total = quizQuestions.length;
+    const item = quizQuestions[quizIndex];
+
+    quizCurrent.textContent = String(quizIndex + 1);
+    quizBar.style.width = ((quizIndex + 1) / total * 100) + '%';
+    quizQuestion.textContent = item.q;
+
+    quizOptions.innerHTML = '';
+    item.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', 'false');
+      btn.innerHTML = '<span class="quiz-option-letter">' + letterFor(i) + '</span><span>' + opt + '</span>';
+      btn.addEventListener('click', () => handleAnswer(i, btn));
+      quizOptions.appendChild(btn);
+    });
+
+    quizFeedback.hidden = true;
+    quizNext.hidden = true;
+  }
+
+  function handleAnswer(chosen, button) {
+    const item = quizQuestions[quizIndex];
+    const buttons = quizOptions.querySelectorAll('.quiz-option');
+
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      b.setAttribute('aria-checked', i === chosen ? 'true' : 'false');
+      if (i === item.correct) b.classList.add('is-correct');
+      if (i === chosen && chosen !== item.correct) b.classList.add('is-wrong');
+    });
+
+    if (chosen === item.correct) {
+      quizScore++;
+      quizFeedback.innerHTML = '<strong>Correto!</strong> ' + item.explanation;
+    } else {
+      quizFeedback.innerHTML = '<strong>Resposta certa: ' + letterFor(item.correct) + '.</strong> ' + item.explanation;
+    }
+    quizFeedback.hidden = false;
+    quizNext.hidden = false;
+    quizNext.textContent = (quizIndex === quizQuestions.length - 1) ? 'Ver resultado' : 'Próxima pergunta';
+  }
+
+
   // ============================================================
   // 6. SMOOTH SCROLL (com offset para header sticky)
   // ============================================================
