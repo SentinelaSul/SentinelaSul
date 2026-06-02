@@ -1036,6 +1036,206 @@ body {
 }
 
 /* ============================================================
+   QUIZ (Web Development requirement)
+   ============================================================ */
+
+.quiz-section {
+  background: var(--bg-alt);
+}
+
+.quiz-container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: all var(--transition-base);
+}
+
+.quiz-intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.quiz-intro-text {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 480px;
+}
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.quiz-counter {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.quiz-counter-sep {
+  color: var(--text-dim);
+}
+
+.quiz-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quiz-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 10%;
+  transition: width var(--transition-base);
+}
+
+.quiz-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  margin-bottom: var(--space-md);
+  line-height: 1.2;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: var(--space-md);
+}
+
+.quiz-option {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: all var(--transition-base);
+  width: 100%;
+}
+
+.quiz-option:hover:not(:disabled) {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+  transform: translateX(4px);
+}
+
+.quiz-option-letter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  min-width: 24px;
+}
+
+.quiz-option.is-correct {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.quiz-option.is-correct .quiz-option-letter {
+  color: var(--success);
+}
+
+.quiz-option.is-wrong {
+  background: rgba(255, 77, 77, 0.08);
+  border-color: var(--alert);
+  color: var(--alert);
+}
+
+.quiz-option.is-wrong .quiz-option-letter {
+  color: var(--alert);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-feedback {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-elev);
+  border-left: 3px solid var(--accent-2);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin-bottom: var(--space-md);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.quiz-feedback strong {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.quiz-next {
+  display: block;
+  margin-left: auto;
+}
+
+/* Quiz result */
+.quiz-result {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.result-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+
+.result-score {
+  font-family: var(--font-display);
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  line-height: 1;
+}
+
+.result-score-num {
+  font-size: clamp(4rem, 10vw, 7rem);
+  color: var(--accent);
+}
+
+.result-score-total {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text-dim);
+}
+
+.result-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.result-text {
+  color: var(--text-muted);
+  max-width: 480px;
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 
