@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelaSul — Soberania orbital para o Hemisfério Sul</title>
+  <meta name="description" content="Plataforma open-source de monitoramento de detritos espaciais e alerta civil de reentrada atmosférica para o Brasil e Sul Global.">
+
+  <!-- Google Fonts: Anton (display, peso) + DM Sans (corpo, legibilidade) + JetBrains Mono (técnico) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="telemetria">
+
+  <!-- ========== HEADER / NAV ========== -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="SentinelaSul - Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <circle cx="16" cy="16" r="3" fill="currentColor"/>
+            <ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(60 16 16)"/>
+            <ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-60 16 16)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SentinelaSul</span>
+          <span class="brand-tag">v1.0 / BR</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#problema" class="nav-link"><span class="nav-num">01</span>Problema</a></li>
+          <li><a href="#tecnologia" class="nav-link"><span class="nav-num">02</span>Tecnologia</a></li>
+          <li><a href="#objetivos" class="nav-link"><span class="nav-num">03</span>Objetivos</a></li>
+          <li><a href="#publico" class="nav-link"><span class="nav-num">04</span>Público</a></li>
+          <li><a href="#beneficios" class="nav-link"><span class="nav-num">05</span>Benefícios</a></li>
+          <li><a href="#aplicacao" class="nav-link"><span class="nav-num">06</span>Dia a dia</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="Trocar tema visual">
+        <button class="theme-btn" data-theme-set="telemetria" aria-label="Tema Telemetria" title="Telemetria">
+          <span class="theme-dot theme-dot--telemetria"></span>
+        </button>
+        <button class="theme-btn" data-theme-set="reentrada" aria-label="Tema Reentrada" title="Reentrada">
+          <span class="theme-dot theme-dot--reentrada"></span>
+        </button>
+        <button class="theme-btn" data-theme-set="aurora" aria-label="Tema Aurora" title="Aurora">
+          <span class="theme-dot theme-dot--aurora"></span>
+        </button>
+      </div>
+
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+    <!-- ========== HERO ========== -->
+  <section class="hero" aria-label="Apresentação">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-meta">
+        <span class="meta-tag">GLOBAL SOLUTION 2026</span>
+        <span class="meta-dot">•</span>
+        <span class="meta-tag meta-tag--alert">⚠ 30.847 OBJETOS RASTREADOS</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title__line">Soberania orbital</span>
+        <span class="hero-title__line hero-title__line--accent">para o Hemisfério Sul.</span>
+      </h1>
+      <p class="hero-lead">Monitoramento de detritos espaciais e alerta civil de reentrada para o Brasil.</p>
+      <div class="hero-cta">
+        <a href="#problema" class="btn btn--primary">Entender o problema</a>
+        <a href="#aplicacao" class="btn btn--ghost">Ver aplicação</a>
+      </div>
+      <div class="hero-stats" role="list">
+        <div class="stat" role="listitem">
+          <span class="stat-num">+30k</span>
+          <span class="stat-label">objetos em órbita baixa</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-num">28k</span>
+          <span class="stat-label">km/h velocidade média</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-num">R$250</span>
+          <span class="stat-label">custo da estação física</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-coord" aria-hidden="true">
+      <span>LAT 23°33'S</span>
+      <span>LON 46°38'W</span>
+      <span>ALT 760m</span>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 01 — PROBLEMA ========== -->
+  <section class="section" id="problema" aria-labelledby="problema-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">S.01</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">PROBLEMA</span>
+    </div>
+    <div class="section-inner section-inner--split">
+      <div class="section-text">
+        <h2 class="section-title" id="problema-title">A órbita baixa está virando um campo minado.</h2>
+        <p class="section-lead">Mais de 30 mil objetos em órbita viajam a 28 mil km/h. Cada fragmento é um risco real.</p>
+        <p class="section-body">Sem soberania de dados, Brasil e Sul Global dependem de plataformas estrangeiras, pagas e em inglês.</p>
+      </div>
+
+      <!-- SLIDESHOW (Web Development requirement: 3 images) -->
+      <div class="slideshow" id="slideshow" aria-roledescription="carrossel" aria-label="Três faces do problema dos detritos espaciais">
+        <div class="slides">
+          <article class="slide is-active" data-slide="0">
+            <img src="images/slide-1.jpg" alt="Visualização da órbita baixa terrestre com mais de trinta mil detritos espaciais rastreados em trajetórias elípticas" loading="lazy">
+            <div class="slide-caption">
+              <span class="slide-tag">01 / DETRITOS</span>
+              <h3>O acúmulo silencioso</h3>
+              <p>Cada ponto colorido representa um detrito real, viajando 22 vezes mais rápido que uma bala.</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="1">
+            <img src="images/slide-2.jpg" alt="Simulação de reentrada atmosférica de um corpo de foguete chinês CZ-5B com rastro de fogo cruzando a atmosfera" loading="lazy">
+            <div class="slide-caption">
+              <span class="slide-tag">02 / REENTRADA</span>
+              <h3>O risco que cai do céu</h3>
+              <p>Corpos de foguete como o CZ-5B já caíram perto de áreas habitadas em 2020, 2021 e 2022.</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="2">
+            <img src="images/slide-3.jpg" alt="Placa de circuito Arduino com LED vermelho aceso, display LCD exibindo alerta de reentrada e módulo de comunicação WiFi ESP8266" loading="lazy">
+            <div class="slide-caption">
+              <span class="slide-tag">03 / RESPOSTA</span>
+              <h3>O alerta que chega ao chão</h3>
+              <p>Estação de baixo custo na Defesa Civil acende, apita e mostra o objeto detectado em tempo real.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="slide-controls">
+          <button class="slide-arrow slide-arrow--prev" aria-label="Slide anterior" type="button">‹</button>
+          <div class="slide-dots" role="group" aria-label="Navegação dos slides">
+            <button class="slide-dot is-active" data-go="0" aria-label="Ir para slide 1" type="button"></button>
+            <button class="slide-dot" data-go="1" aria-label="Ir para slide 2" type="button"></button>
+            <button class="slide-dot" data-go="2" aria-label="Ir para slide 3" type="button"></button>
+          </div>
+          <button class="slide-arrow slide-arrow--next" aria-label="Próximo slide" type="button">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 02 — TECNOLOGIA ========== -->
+  <section class="section section--alt" id="tecnologia" aria-labelledby="tecnologia-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">S.02</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">TECNOLOGIA</span>
+    </div>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" id="tecnologia-title">Três camadas, um único sistema integrado.</h2>
+        <p class="section-lead">Dados orbitais públicos, motor computacional em Python e hardware acessível em Arduino.</p>
+      </header>
+
+      <div class="tech-grid">
+        <article class="tech-card">
+          <div class="tech-card__head">
+            <span class="tech-num">01</span>
+            <span class="tech-tag">FRONT-END</span>
+          </div>
+          <h3 class="tech-card__title">Plataforma Web</h3>
+          <p class="tech-card__text">HTML5, CSS3 e JavaScript puro. Visualização do globo, catálogo de detritos e conteúdo educativo.</p>
+          <ul class="tech-list">
+            <li>Flexbox</li><li>Variáveis CSS</li><li>Google Fonts</li>
+          </ul>
+        </article>
+
+        <article class="tech-card tech-card--featured">
+          <div class="tech-card__head">
+            <span class="tech-num">02</span>
+            <span class="tech-tag">CORE</span>
+          </div>
+          <h3 class="tech-card__title">Motor em Python</h3>
+          <p class="tech-card__text">Ingestão de dados da NASA, CelesTrak, ESA e Space-Track. Propagação orbital e alertas.</p>
+          <ul class="tech-list">
+            <li>Python 3</li><li>Modelagem matemática</li><li>API REST</li>
+          </ul>
+        </article>
+
+        <article class="tech-card">
+          <div class="tech-card__head">
+            <span class="tech-num">03</span>
+            <span class="tech-tag">EDGE</span>
+          </div>
+          <h3 class="tech-card__title">Estação Arduino</h3>
+          <p class="tech-card__text">LEDs, buzzer, display LCD e WiFi. Dispositivo físico autônomo para Defesa Civil municipal.</p>
+          <ul class="tech-list">
+            <li>ATmega328P</li><li>ESP8266</li><li>Wokwi</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 03 — OBJETIVOS ========== -->
+  <section class="section" id="objetivos" aria-labelledby="objetivos-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">S.03</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">OBJETIVOS</span>
+    </div>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" id="objetivos-title">O que pretendemos entregar.</h2>
+        <p class="section-lead">Três metas claras, alinhadas com os ODS 9, 11 e 13 da ONU.</p>
+      </header>
+
+      <ol class="goals">
+        <li class="goal">
+          <span class="goal-num">01</span>
+          <div class="goal-content">
+            <h3 class="goal-title">Soberania de dados orbitais</h3>
+            <p>Democratizar acesso a informações de rastreamento orbital em português, sem custo e sem dependência estrangeira.</p>
+          </div>
+        </li>
+        <li class="goal">
+          <span class="goal-num">02</span>
+          <div class="goal-content">
+            <h3 class="goal-title">Proteção civil contra reentradas</h3>
+            <p>Levar alertas físicos a centros de Defesa Civil municipal por meio de estações Arduino de baixo custo.</p>
+          </div>
+        </li>
+        <li class="goal">
+          <span class="goal-num">03</span>
+          <div class="goal-content">
+            <h3 class="goal-title">Conscientização pública</h3>
+            <p>Mostrar à sociedade brasileira por que sustentabilidade orbital importa para a vida cotidiana.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 04 — PÚBLICO-ALVO ========== -->
+  <section class="section section--alt" id="publico" aria-labelledby="publico-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">S.04</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">PÚBLICO-ALVO</span>
+    </div>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" id="publico-title">Três pessoas, três jornadas.</h2>
+        <p class="section-lead">A plataforma atende perfis com necessidades distintas mas complementares.</p>
+      </header>
+
+      <div class="persona-grid">
+        <article class="persona">
+          <div class="persona-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56">
+              <circle cx="32" cy="22" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M14 56 Q14 38 32 38 Q50 38 50 56" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="48" cy="14" r="3" fill="currentColor"/>
+              <path d="M44 18 L52 10 M52 18 L44 10" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="persona-role">PESQUISADORA</span>
+          <h3 class="persona-name">Marina, 32</h3>
+          <p class="persona-desc">Engenheira aeroespacial em universidade pública. Precisa de dados orbitais para pesquisa.</p>
+        </article>
+
+        <article class="persona">
+          <div class="persona-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56">
+              <circle cx="32" cy="22" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M14 56 Q14 38 32 38 Q50 38 50 56" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M22 28 L26 32 L30 24" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="persona-role">DEFESA CIVIL</span>
+          <h3 class="persona-name">Carlos, 45</h3>
+          <p class="persona-desc">Agente operacional municipal. Responde a riscos e precisa de alertas confiáveis em tempo real.</p>
+        </article>
+
+        <article class="persona">
+          <div class="persona-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56">
+              <circle cx="32" cy="22" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M14 56 Q14 38 32 38 Q50 38 50 56" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M40 14 L48 14 L48 22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="persona-role">CIDADÃ</span>
+          <h3 class="persona-name">Júlia, 21</h3>
+          <p class="persona-desc">Estudante curiosa por ciência. Quer entender o tema e compartilhar com sua rede social.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 05 — BENEFÍCIOS ========== -->
+  <section class="section" id="beneficios" aria-labelledby="beneficios-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">S.05</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">BENEFÍCIOS</span>
+    </div>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" id="beneficios-title">O que muda na prática.</h2>
+        <p class="section-lead">Impacto tangível para ciência, autoridades públicas e sociedade civil brasileira.</p>
+      </header>
+
+      <div class="benefit-grid">
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><path d="M4 16 L12 24 L28 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+          </span>
+          <h3>Acesso gratuito</h3>
+          <p>Open-source e em português. Zero barreira de custo para universidades e órgãos públicos.</p>
+        </article>
+
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4 L4 12 L4 22 L16 28 L28 22 L28 12 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <h3>Soberania</h3>
+          <p>Dados orbitais sob controle brasileiro, sem dependência de Space-Track ou LeoLabs.</p>
+        </article>
+
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 9 V16 L21 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <h3>Alerta em tempo real</h3>
+          <p>Estação física emite sinal visual e sonoro segundos após o sistema central detectar risco.</p>
+        </article>
+
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><path d="M8 24 V14 L16 8 L24 14 V24 H8 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 24 V18 H20 V24" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <h3>Hardware acessível</h3>
+          <p>Cada estação custa abaixo de R$ 250. Escala para milhares de municípios sem orçamento federal.</p>
+        </article>
+
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><path d="M4 26 L4 6 M4 26 L28 26 M8 22 L14 14 L18 18 L26 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <h3>Ciência cidadã</h3>
+          <p>API aberta e materiais educativos. Pesquisadores brasileiros viram protagonistas do tema.</p>
+        </article>
+
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 16 H27 M16 5 Q22 16 16 27 Q10 16 16 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <h3>Visão global</h3>
+          <p>Conecta com ODS 9, 11 e 13 e posiciona o Brasil como referência regional em sustentabilidade orbital.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 06 — APLICAÇÃO NO DIA A DIA ========== -->
+  <section class="section section--alt" id="aplicacao" aria-labelledby="aplicacao-title">
+    <div class="section-marker" aria-hidden="true">
+      <span class="marker-num">S.06</span>
+      <span class="marker-line"></span>
+      <span class="marker-label">APLICAÇÃO NO DIA A DIA</span>
+    </div>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" id="aplicacao-title">Como a solução chega na vida real.</h2>
+        <p class="section-lead">Três cenários práticos onde o SentinelaSul muda a tomada de decisão.</p>
+      </header>
+
+      <div class="usecase-list">
+        <article class="usecase">
+          <span class="usecase-step">CENÁRIO 01</span>
+          <h3 class="usecase-title">A Defesa Civil dorme tranquila.</h3>
+          <p>Estação na sala de operação fica em verde 99% do tempo. Quando há risco, acende, apita e mostra os dados.</p>
+        </article>
+
+        <article class="usecase">
+          <span class="usecase-step">CENÁRIO 02</span>
+          <h3 class="usecase-title">A pesquisadora ganha tempo.</h3>
+          <p>Acesso direto via API em português. Pesquisa de mestrado avança sem depender de plataformas estrangeiras.</p>
+        </article>
+
+        <article class="usecase">
+          <span class="usecase-step">CENÁRIO 03</span>
+          <h3 class="usecase-title">O cidadão entende o céu.</h3>
+          <p>Quiz interativo na landing page transforma curiosidade em consciência sobre sustentabilidade orbital.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <circle cx="16" cy="16" r="3" fill="currentColor"/>
+            <ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(60 16 16)"/>
+            <ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-60 16 16)"/>
+          </svg>
+        </span>
+        <div>
+          <span class="footer-brand-name">SentinelaSul</span>
+          <span class="footer-brand-tag">Global Solution 2026 — FIAP</span>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <a href="#problema">Problema</a>
+        <a href="#tecnologia">Tecnologia</a>
+        <a href="#objetivos">Objetivos</a>
+        <a href="#publico">Público</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#aplicacao">Dia a dia</a>
+      </nav>
+
+      <div class="footer-team">
+        <span class="footer-team-label">EQUIPE</span>
+        <ul class="footer-team-list">
+          <li><span class="member-name">Marcelo</span><span class="member-rm">RM 571626</span></li>
+          <li><span class="member-name">João</span><span class="member-rm">RM 571306</span></li>
+          <li><span class="member-name">Gabriel</span><span class="member-rm">RM 572607</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <span>© 2026 SentinelaSul — Open-source</span>
+      <span class="footer-coord">28°15'S 47°30'W / LEO MONITORING</span>
+      <span>Turma 1ESPG</span>
+    </div>
+  </footer>
+
+
+
+</body>
+</html>
